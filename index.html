@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bautizo - Oliver Ferran</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Pinyon+Script&family=Montserrat:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Pinyon+Script&family=Montserrat:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Iconos (logo de Amazon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css">
     <style>
         :root {
             /* Paleta Verde y Beige */
@@ -18,6 +21,8 @@
             --beige: #F3EBD8;
             --liverpool: #E10098;    /* Rosa Liverpool */
             --liverpool-dark: #BF0082;
+            --amazon: #00A8E1;       /* Azul Amazon */
+            --amazon-dark: #008CBD;
             --transition-smooth: cubic-bezier(0.25, 1, 0.5, 1);
         }
 
@@ -177,7 +182,8 @@
         @keyframes starryNight { 0% { opacity: 0.2; transform: scale(1); } 100% { opacity: 0.9; transform: scale(1.05); } }
 
         /* Tipografía en fondo oscuro */
-        .bg-navy .info-title, .bg-black .info-title, .bg-navy .tag-line, .bg-black .tag-line { color: var(--beige); }
+        .bg-navy .info-title, .bg-black .info-title { color: #ffffff; text-shadow: 0 2px 8px rgba(40, 52, 32, 0.45); }
+        .bg-navy .tag-line, .bg-black .tag-line { color: var(--beige); }
         .bg-navy .info-data, .bg-navy .title-script, .bg-black .info-data, .bg-black .title-script,
         .bg-navy .info-data-script, .bg-black .info-data-script { color: #ffffff; }
         .bg-navy .body-serif, .bg-black .body-serif { color: #FFFDF8; }
@@ -202,8 +208,13 @@
             color: var(--text-muted); font-style: italic; max-width: 600px; padding: 0 15px; font-weight: 400;
         }
         .info-title {
-            font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 3px; line-height: 1.4;
-            text-transform: uppercase; color: var(--accent-text); margin-bottom: 12px; font-weight: 600;
+            font-family: 'Cinzel', serif; font-size: clamp(20px, 5.8vw, 26px); letter-spacing: 3px; line-height: 1.45;
+            text-transform: uppercase; color: #3F5233; margin-bottom: 22px; font-weight: 700;
+            max-width: 600px; padding: 0 6px;
+        }
+        .info-title::after {
+            content: ''; display: block; width: 64px; height: 2px; margin: 12px auto 0;
+            background: currentColor; opacity: 0.6;
         }
         .info-data {
             font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--text-dark);
@@ -236,6 +247,14 @@
         .gift-buttons .btn-solid { margin-top: 0; }
         .btn-solid.btn-liverpool { background-color: var(--liverpool); color: #fff; }
         .btn-solid.btn-liverpool:hover { background-color: var(--liverpool-dark); box-shadow: 0 10px 20px rgba(225, 0, 152, 0.3); }
+        .gift-buttons .btn-solid {
+            display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+            width: 100%; max-width: 320px; min-height: 54px; padding: 15px 18px;
+        }
+        .btn-icon { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .gift-buttons .fa-amazon { font-size: 22px; flex-shrink: 0; }
+        .gift-buttons .btn-solid.btn-amazon { background-color: var(--amazon); color: #fff; }
+        .gift-buttons .btn-solid.btn-amazon:hover { background-color: var(--amazon-dark); box-shadow: 0 10px 20px rgba(0, 168, 225, 0.3); }
         .gift-number {
             font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
             color: var(--accent-text); margin-top: 22px; font-weight: 600;
@@ -441,7 +460,7 @@
                 <div class="countdown-item"><div class="countdown-number" id="cd-seconds">00</div><div class="countdown-label">Seg</div></div>
             </div>
 
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bautizo+de+Oliver+Ferran&dates=20270213T190000Z/20270214T010000Z&location=Parroquia+del+Se%C3%B1or+del+Campo+Florido&details=Celebremos+juntos+este+d%C3%ADa+tan+especial" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Agendar Evento</a>
+            <a id="btn-calendar" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bautizo+de+Oliver+Ferran&dates=20270213T190000Z/20270214T010000Z&location=Parroquia+del+Se%C3%B1or+del+Campo+Florido&details=Celebremos+juntos+este+d%C3%ADa+tan+especial" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Agendar Evento</a>
         </section>
 
         <!-- Familia -->
@@ -460,9 +479,9 @@
                 Y sus Padrinos
                 <div class="sparkle" style="top:-5px; left:-20px; animation-delay:0.5s;"></div>
             </div>
-            <div class="anim-element anim-fade-up delay-4 info-data-script" style="font-size: 30px;">Ximena Núñez Herrera</div>
-            <div class="anim-element anim-fade-up delay-4 amp" style="font-size: 16px;">&</div>
             <div class="anim-element anim-fade-up delay-4 info-data-script" style="font-size: 30px;">Antonio Cervantes Peláez</div>
+            <div class="anim-element anim-fade-up delay-4 amp" style="font-size: 16px;">&</div>
+            <div class="anim-element anim-fade-up delay-4 info-data-script" style="font-size: 30px;">Ximena Núñez Herrera</div>
         </section>
 
         <!-- Itinerario -->
@@ -554,9 +573,15 @@
 
             <div class="anim-element anim-fade-up delay-4 gift-buttons">
                 <!-- Botón Liverpool -->
-                <a href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60098506" target="_blank" rel="noopener" class="btn-solid btn-liverpool">Liverpool</a>
+                <a href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60098506" target="_blank" rel="noopener" class="btn-solid btn-liverpool">
+                    <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+                    <span>Liverpool · 60098506</span>
+                </a>
                 <!-- Botón Amazon -->
-                <a href="https://www.amazon.com.mx/registries/gl/guest-view/3KPBYNIQ4UG2A?ref_=cm_sw_r_apin_ggr-subnav-share_Z6STGWJ3SEE3MFY85J2B&language=en-US" target="_blank" class="btn-solid">Amazon</a>
+                <a href="https://www.amazon.com.mx/registries/gl/guest-view/3KPBYNIQ4UG2A?ref_=cm_sw_r_apin_ggr-subnav-share_Z6STGWJ3SEE3MFY85J2B&language=en-US" target="_blank" class="btn-solid btn-amazon">
+                    <i class="fa-brands fa-amazon" aria-hidden="true"></i>
+                    <span>Amazon</span>
+                </a>
             </div>
         </section>
 
@@ -767,6 +792,16 @@
             }
             updateCountdown();
             setInterval(updateCountdown, 1000);
+        })();
+
+        // --- AGENDAR EVENTO: en iPhone/iPad abre el Calendario de Apple ---
+        (function initCalendarButton() {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            if (!isIOS) return; // Android y computadora siguen usando Google Calendar
+            const btn = document.getElementById('btn-calendar');
+            btn.href = 'assets/evento.ics';
+            btn.removeAttribute('target');
         })();
 
         // --- SISTEMA DE PASES (URL Params ?p=) ---
