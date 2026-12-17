@@ -16,6 +16,8 @@
             --text-muted: #747866;
             --black-theme: #5E7051;  /* Salvia oscuro para secciones de contraste */
             --beige: #F3EBD8;
+            --liverpool: #E10098;    /* Rosa Liverpool */
+            --liverpool-dark: #BF0082;
             --transition-smooth: cubic-bezier(0.25, 1, 0.5, 1);
         }
 
@@ -225,6 +227,19 @@
         .btn-solid:hover { background-color: var(--accent-light); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(143, 163, 130, 0.25); }
         .bg-navy .btn-solid, .bg-black .btn-solid { background-color: #ffffff; color: var(--accent-text); }
         .bg-navy .btn-solid:hover, .bg-black .btn-solid:hover { background-color: #F5EFE3; box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2); }
+
+        /* Botón Liverpool (mismo estilo que Amazon, solo cambia el color) */
+        .gift-buttons {
+            display: flex; flex-direction: column; align-items: center; gap: 16px;
+            margin-top: 30px; width: 100%; position: relative; z-index: 5;
+        }
+        .gift-buttons .btn-solid { margin-top: 0; }
+        .btn-solid.btn-liverpool { background-color: var(--liverpool); color: #fff; }
+        .btn-solid.btn-liverpool:hover { background-color: var(--liverpool-dark); box-shadow: 0 10px 20px rgba(225, 0, 152, 0.3); }
+        .gift-number {
+            font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+            color: var(--accent-text); margin-top: 22px; font-weight: 600;
+        }
 
         /* Calendario */
         .calendar-wrapper {
@@ -437,9 +452,9 @@
                 Con el amor de sus padres
                 <div class="sparkle" style="top:-10px; right:-15px;"></div>
             </div>
-            <div class="anim-element anim-fade-up delay-2 info-data-script">Abigail Núñez Herrera</div>
+            <div class="anim-element anim-fade-up delay-2 info-data-script">Mauricio Cervantes Millán</div>
             <div class="anim-element anim-fade-up delay-3 amp">&</div>
-            <div class="anim-element anim-fade-up delay-3 info-data-script">Mauricio Cervantes Millán</div>
+            <div class="anim-element anim-fade-up delay-3 info-data-script">Abigail Núñez Herrera</div>
 
             <div class="anim-element anim-fade-up delay-4 info-title sparkle-container" style="margin-top: 50px;">
                 Y sus Padrinos
@@ -532,9 +547,17 @@
             </div>
             <div class="anim-element anim-fade-up delay-2 info-data" style="font-size: 34px;">Sugerencias de Regalo</div>
             <p class="anim-element anim-fade-up delay-3 body-serif" style="margin: 20px auto 10px auto; font-size: 20px;">
-                Tu presencia es nuestro mayor regalo, pero si deseas tener un detalle con Oliver Ferran, hemos preparado esta opción:
+                Tu presencia es nuestro mayor regalo, pero si deseas tener un detalle con Oliver Ferran, hemos preparado estas opciones:
             </p>
-            <a href="https://www.amazon.com.mx/registries/gl/guest-view/3KPBYNIQ4UG2A?ref_=cm_sw_r_apin_ggr-subnav-share_Z6STGWJ3SEE3MFY85J2B&language=en-US" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Amazon</a>
+
+            <div class="anim-element anim-fade-up delay-4 gift-number">Liverpool · Mesa de Eventos No. 60098506</div>
+
+            <div class="anim-element anim-fade-up delay-4 gift-buttons">
+                <!-- Botón Liverpool -->
+                <a href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60098506" target="_blank" rel="noopener" class="btn-solid btn-liverpool">Liverpool</a>
+                <!-- Botón Amazon -->
+                <a href="https://www.amazon.com.mx/registries/gl/guest-view/3KPBYNIQ4UG2A?ref_=cm_sw_r_apin_ggr-subnav-share_Z6STGWJ3SEE3MFY85J2B&language=en-US" target="_blank" class="btn-solid">Amazon</a>
+            </div>
         </section>
 
         <!-- Playlist -->
